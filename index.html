@@ -3008,7 +3008,24 @@ document.addEventListener("DOMContentLoaded", () => {
     let code;
     do { code = String(Math.floor(10000 + Math.random() * 90000)); }
     while (accounts[code] || code === DEV_CODE || code === OWNER_LOGIN || code === DEV2_CODE);
-    return code;
+    return code;  const registerBtn = $("registerBtn");
+  if (registerBtn) registerBtn.addEventListener("click", () => {
+    try {
+      const accounts = getAccounts();
+      // при первом создании аккаунта гарантируем наличие test
+      if (!accounts.test) {
+        accounts.test = {
+          code: "test", password: "122333",
+          data: {
+            balance: 1000000, bank: 0, coins: 100000,
+            vipHistory: [], hasKarasik: true,
+            profileName: "Тест", userCode: "test", isOwner: false,
+            promoCodes: [], currentCase: "ram",
+            nftCollection: []
+          }
+        };
+      }
+      // ... далее весь существующий код
   }
   function generatePassword() { return String(Math.floor(100000 + Math.random() * 900000)); }
   function applyDevAccount(code) {
