@@ -76,11 +76,9 @@
   .mine-cell.revealed { background: #1e0b33; cursor: default; }
   .mine-cell.mine { background: #7f1d1d; border-color: #ef4444; }
   .mine-cell.safe { background: #14532d; border-color: #22c55e; }
-
   .dice { font-size: 72px; filter: drop-shadow(0 0 20px #a855f7); transition: transform 0.2s; }
   .dice.pop { animation: pop 0.3s; }
   @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
-
   .case-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
   .case-icon { font-size: 64px; filter: drop-shadow(0 0 20px #facc15); transition: transform 0.3s; }
   .case-icon.pop { animation: pop 0.3s; }
@@ -89,11 +87,9 @@
   .case-result.lose { color: #ef4444; text-shadow: 0 0 15px rgba(239,68,68,0.7); }
   .case-prizes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; font-size: 0.85rem; color: #c4b5fd; }
   .case-prizes span { background: #1e0b33; border: 1px solid #5b21b6; border-radius: 8px; padding: 4px 8px; }
-
   .exchange-rate { font-size: 1rem; color: #38bdf8; font-weight: bold; margin-bottom: 8px; }
   .exchange-info { font-size: 0.85rem; color: #c4b5fd; line-height: 1.6; }
   .exchange-preview { font-size: 1rem; color: #fde047; font-weight: bold; min-height: 24px; }
-
   .vip-header { font-size: 1.1rem; font-weight: bold; color: #facc15; text-shadow: 0 0 15px rgba(250,204,21,0.7); letter-spacing: 1px; }
   .vip-sub { font-size: 0.85rem; color: #c4b5fd; margin-bottom: 4px; }
   .vip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; margin: 8px 0; }
@@ -104,9 +100,10 @@
   .vip-price { font-size: 0.9rem; font-weight: bold; color: #38bdf8; text-shadow: 0 0 8px rgba(56,189,248,0.7); }
   .vip-buy { margin-top: 4px; padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
   .vip-result { font-size: 1.3rem; font-weight: bold; min-height: 34px; color: #fde047; text-shadow: 0 0 15px rgba(250,204,21,0.7); }
+  .vip-result.win { color: #22c55e; text-shadow: 0 0 15px rgba(34,197,94,0.7); }
+  .vip-result.lose { color: #ef4444; text-shadow: 0 0 15px rgba(239,68,68,0.7); }
   .vip-history { width: 100%; display: flex; flex-direction: column; gap: 4px; max-height: 110px; overflow-y: auto; font-size: 0.8rem; color: #c4b5fd; margin-top: 4px; }
   .vip-history-item { background: #1e0b33; border: 1px solid #5b21b6; border-radius: 8px; padding: 4px 8px; display: flex; justify-content: space-between; }
-
   .vip-special { width: 100%; background: linear-gradient(160deg, #3b1a00, #1a0b2e); border: 3px solid #facc15; border-radius: 16px; padding: 14px 10px; margin: 6px 0; box-shadow: 0 0 35px rgba(250,204,21,0.6); display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; overflow: hidden; }
   .vip-special::before { content: "👑 САМЫЙ ДОРОГОЙ"; position: absolute; top: 6px; right: -34px; background: #facc15; color: #1a0b2e; font-size: 0.65rem; font-weight: bold; padding: 3px 40px; transform: rotate(35deg); letter-spacing: 1px; }
   .vip-special .vip-emoji { font-size: 52px; filter: drop-shadow(0 0 16px #facc15); }
@@ -115,7 +112,6 @@
   .vip-special .vip-buy { padding: 10px 18px; font-size: 0.95rem; }
   .vip-special.owned { border-color: #22c55e; box-shadow: 0 0 35px rgba(34,197,94,0.6); }
   .vip-special.owned::before { content: "✅ КУПЛЕНО"; background: #22c55e; }
-
   .profile-box { width: 100%; display: flex; flex-direction: column; gap: 8px; align-items: center; }
   .profile-avatar { width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(160deg, #7c3aed, #1a0b2e); border: 3px solid #a855f7; box-shadow: 0 0 25px rgba(168,85,247,0.7); display: flex; align-items: center; justify-content: center; font-size: 44px; }
   .profile-avatar.king { border-color: #facc15; box-shadow: 0 0 35px rgba(250,204,21,0.9); }
@@ -129,13 +125,11 @@
   .profile-input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #7c3aed; background: #1e0b33; color: #e9d8ff; font-size: 0.85rem; text-align: center; }
   .cloud-box { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
   .cloud-title { font-size: 0.9rem; font-weight: bold; color: #60a5fa; text-shadow: 0 0 10px rgba(96,165,250,0.6); }
-
   .profile-gifts { width: 100%; display: flex; flex-direction: column; gap: 4px; max-height: 160px; overflow-y: auto; margin-top: 4px; }
   .profile-gift { background: #1e0b33; border: 1px solid #5b21b6; border-radius: 8px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
   .profile-gift.karasik { border-color: #facc15; box-shadow: 0 0 12px rgba(250,204,21,0.5); }
   .profile-gift .g-name { color: #fde047; font-weight: bold; }
   .profile-gift .g-price { color: #38bdf8; font-weight: bold; }
-
   .search-box { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #5b21b6; }
   .search-title { font-size: 0.9rem; font-weight: bold; color: #a78bfa; }
   .search-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
@@ -145,29 +139,19 @@
   .search-result .sr-name { font-size: 1rem; font-weight: bold; color: #fde047; margin-bottom: 4px; }
   .search-result .sr-line { display: flex; justify-content: space-between; padding: 2px 0; }
   .search-result .sr-gifts { margin-top: 4px; font-size: 0.8rem; color: #a78bfa; }
-
   .admin-panel { border-color: #ef4444; box-shadow: 0 0 30px rgba(239,68,68,0.35); background: rgba(60,10,30,0.5); display: none; }
   .admin-panel.open { display: block; }
   .admin-panel .title { font-size: 1.2rem; font-weight: bold; color: #ef4444; margin-bottom: 12px; letter-spacing: 2px; text-shadow: 0 0 12px rgba(239,68,68,0.6); }
   .admin-row { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
   .admin-row input { width: 140px; }
   .admin-info { font-size: 0.85rem; color: #fca5a5; margin-bottom: 10px; }
-
   .toast { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-80px); background: rgba(124,58,237,0.95); border: 1px solid #d946ef; padding: 10px 22px; border-radius: 12px; font-weight: bold; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 100; font-size: 0.95rem; max-width: 90vw; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .hint { font-size: 0.8rem; color: #a78bfa; line-height: 1.5; }
   .stat-line { font-size: 0.9rem; color: #c4b5fd; }
-
   .error-box { position: fixed; bottom: 10px; left: 10px; right: 10px; background: rgba(127,29,29,0.95); border: 1px solid #ef4444; color: #fecaca; font-size: 0.75rem; padding: 8px 12px; border-radius: 10px; z-index: 999; display: none; white-space: pre-wrap; max-height: 120px; overflow: auto; }
   .error-box.show { display: block; }
-
-  .dev-badge {
-    display: inline-block; font-size: 0.75rem; font-weight: bold;
-    background: linear-gradient(180deg,#facc15,#ca8a04); color: #1a0b2e;
-    padding: 2px 8px; border-radius: 8px; margin-left: 6px;
-    box-shadow: 0 0 10px rgba(250,204,21,0.7);
-  }
-
+  .dev-badge { display: inline-block; font-size: 0.75rem; font-weight: bold; background: linear-gradient(180deg,#facc15,#ca8a04); color: #1a0b2e; padding: 2px 8px; border-radius: 8px; margin-left: 6px; box-shadow: 0 0 10px rgba(250,204,21,0.7); }
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
   .modal.show { display: flex; }
   .modal-box { background: #1e0b33; border: 2px solid #a855f7; border-radius: 16px; padding: 20px; max-width: 340px; width: 100%; box-shadow: 0 0 40px rgba(168,85,247,0.6); text-align: center; }
@@ -216,6 +200,7 @@
     <div class="tab" data-game="exchange">🪙 Обмен</div>
     <div class="tab" data-game="vip">🎁 VIP</div>
     <div class="tab" data-game="profile">👤 Профиль</div>
+    <div class="tab" data-game="promo">🎟️ Промо</div>
   </div>
 
   <div id="game-fifty" class="game-area">
@@ -296,7 +281,6 @@
       <input type="text" class="profile-input" id="profileNameInput" placeholder="Введи имя профиля" maxlength="20">
       <div class="search-title" style="margin-top:8px; align-self:flex-start;">🎁 Мои VIP-подарки</div>
       <div class="profile-gifts" id="profileGifts"></div>
-
       <div class="search-box">
         <div class="search-title">🔍 Поиск игрока по коду (5 цифр)</div>
         <div class="search-row">
@@ -305,7 +289,6 @@
         </div>
         <div class="search-result" id="searchResult"></div>
       </div>
-
       <div class="search-box">
         <div class="search-title">👤 Регистрация / Вход по коду</div>
         <div class="hint">Создай свой аккаунт — получишь 5-значный код и пароль.</div>
@@ -321,7 +304,6 @@
         <div class="hint" id="loginMessage"></div>
         <div class="hint">DEV: код <b>6666</b>, пароль <b>111213</b>.</div>
       </div>
-
       <div class="cloud-box">
         <div class="cloud-title">☁️ Сохранение по логину и паролю</div>
         <textarea class="profile-input" id="cloudCode" rows="2" placeholder="Код сохранения" style="resize:vertical; font-size:0.75rem;"></textarea>
@@ -332,6 +314,17 @@
         <div class="hint">Логин <b>666</b>, пароль <b>111213</b> — режим владельца.</div>
       </div>
     </div>
+  </div>
+
+  <div id="game-promo" class="game-area" style="display:none;">
+    <div class="vip-header">🎟️ ПРОМОКОДЫ</div>
+    <div class="vip-sub">Введи код и получи коины. Каждый код имеет ограниченное число активаций.</div>
+    <div class="bet-row">
+      <input type="text" id="promoInput" placeholder="Введи промокод" maxlength="20" style="width:160px;">
+      <button class="btn-coin" id="promoActivate">Активировать</button>
+    </div>
+    <div class="vip-result" id="promoResult">Введи промокод</div>
+    <div class="hint" id="promoHint">Доступные промокоды: Карасик (20 🪙), тглох (100 🪙). По 3 активации.</div>
   </div>
 </div>
 
@@ -399,6 +392,90 @@ document.addEventListener("DOMContentLoaded", () => {
   const COIN_RATE = 10000;
   const KARASIK_BASE_PRICE = 20000000000;
 
+  // ===== ПРОМОКОДЫ =====
+  const PROMO_CODES = {
+    "Карасик": { reward: 20, remaining: 3 },
+    "тглох":   { reward: 100, remaining: 3 }
+  };
+  const PROMO_STORAGE_KEY = "chillup_promos_v1";
+  const PROMO_USED_KEY = "chillup_promo_used_v1";
+
+  function loadPromoState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROMO_STORAGE_KEY));
+      if (saved) {
+        Object.keys(PROMO_CODES).forEach(code => {
+          if (saved[code]) PROMO_CODES[code].remaining = saved[code].remaining;
+        });
+      }
+    } catch(e) {}
+  }
+  function savePromoState() {
+    try {
+      const out = {};
+      Object.keys(PROMO_CODES).forEach(code => {
+        out[code] = { remaining: PROMO_CODES[code].remaining };
+      });
+      localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(out));
+    } catch(e) {}
+  }
+  function getPromoUsed() {
+    try { return JSON.parse(localStorage.getItem(PROMO_USED_KEY) || "{}"); }
+    catch(e) { return {}; }
+  }
+  function savePromoUsed(used) {
+    try { localStorage.setItem(PROMO_USED_KEY, JSON.stringify(used)); }
+    catch(e) {}
+  }
+  loadPromoState();
+
+  function getPromoUserId() {
+    if (state.userCode) return state.userCode;
+    let gid = localStorage.getItem("chillup_guest_id");
+    if (!gid) {
+      gid = "guest_" + Math.floor(100000 + Math.random() * 900000);
+      localStorage.setItem("chillup_guest_id", gid);
+    }
+    return gid;
+  }
+
+  function setPromoResult(text, cls) {
+    const el = $("promoResult");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "vip-result" + (cls ? " " + cls : "");
+  }
+
+  function activatePromo(codeRaw) {
+    const code = (codeRaw || "").trim();
+    if (!code) { toast("Введи промокод"); return; }
+    const promo = PROMO_CODES[code];
+    if (!promo) { toast("❌ Недействительный промокод"); setPromoResult("❌ Недействительный промокод", "lose"); return; }
+    if (promo.remaining <= 0) { toast("❌ Промокод уже использован"); setPromoResult("❌ Этот промокод уже полностью использован", "lose"); return; }
+
+    const userId = getPromoUserId();
+    const used = getPromoUsed();
+    const key = userId + "::" + code;
+    if (used[key]) {
+      toast("❌ Ты уже активировал этот промокод");
+      setPromoResult("❌ Ты уже активировал этот промокод", "lose");
+      return;
+    }
+
+    promo.remaining -= 1;
+    used[key] = Date.now();
+    savePromoState();
+    savePromoUsed(used);
+
+    state.coins += promo.reward;
+    renderAll(); save();
+    const left = promo.remaining;
+    const msg = `✅ Промокод активирован! +${promo.reward} 🪙 (осталось активаций: ${left})`;
+    toast(msg);
+    setPromoResult(msg, "win");
+    $("promoHint").textContent = `Промокод «${code}» даёт ${promo.reward} коинов. Осталось активаций: ${left}.`;
+  }
+
   // ===== ЗАГРУЗКА ИЗ LOCALSTORAGE =====
   try {
     const saved = JSON.parse(localStorage.getItem("chillup_save"));
@@ -449,7 +526,7 @@ document.addEventListener("DOMContentLoaded", () => {
     t._timer = setTimeout(() => t.classList.remove("show"), 1800);
   }
 
-  // ===== МОДАЛЬНЫЙ ДИАЛОГ (замена confirm/prompt) =====
+  // ===== МОДАЛЬНЫЙ ДИАЛОГ =====
   function modalConfirm(text) {
     return new Promise(resolve => {
       $("modalText").textContent = text;
@@ -490,7 +567,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function canBet(amount) { return amount >= 10 && amount <= state.balance; }
-
   function karasikPrice() { return state.isOwner ? 0 : KARASIK_BASE_PRICE; }
   function vipPrice(base) { return state.isOwner ? 0 : base; }
   function applyBonus(amount) { return state.isOwner ? Math.floor(amount * OWNER_PERKS.bonusMult) : amount; }
@@ -534,6 +610,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setDisplay("game-exchange", game === "exchange");
       setDisplay("game-vip", game === "vip");
       setDisplay("game-profile", game === "profile");
+      setDisplay("game-promo", game === "promo");
     });
   });
   function setDisplay(id, show) {
@@ -945,7 +1022,6 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       localStorage.setItem("chillup_accounts_v2", JSON.stringify(accounts));
 
-      // также обновим реестр для поиска
       try {
         const reg = JSON.parse(localStorage.getItem("chillup_registry") || "{}");
         reg[code] = {
@@ -970,7 +1046,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const code = $("loginCode").value.trim();
     const password = $("loginPassword").value.trim();
 
-    // DEV-код из первой версии
     if ((code === DEV_CODE || code === OWNER_LOGIN) && password === DEV_PASSWORD) {
       state.isOwner = true;
       state.userCode = code;
@@ -1155,6 +1230,14 @@ document.addEventListener("DOMContentLoaded", () => {
     $("vipResult").textContent = "Выбери подарок или крути случайный";
     renderAll(); renderVipShowcase(); renderVipHistory(); renderProfile(); save();
     toast("Сброшено. Баланс 1000 🪙");
+  });
+
+  // ===== ПРОМОКОДЫ: ОБРАБОТЧИК =====
+  $("promoActivate").addEventListener("click", () => {
+    activatePromo($("promoInput").value);
+  });
+  $("promoInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") activatePromo($("promoInput").value);
   });
 
   // ===== СТАРТ =====
