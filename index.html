@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Казино — онлайн</title>
+<style>
+@property --a{syntax:'<color>';inherits:true;initial-value:#1687ee}
+@property --b{syntax:'<color>';inherits:true;initial-value:#43a8ff}
+@property --c{syntax:'<color>';inherits:true;initial-value:#0d6fd0}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:system-ui,sans-serif;padding:14px;max-width:440px;margin:auto}
+h2{margin:8px 0 12px;font-size:19px}
+input,button,select{font:inherit;border:0;border-radius:12px;padding:12px;width:100%;margin-bottom:8px}
+input,select{background:#162033;color:#fff}
+button{background:#2a8cff;color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45}
+.alt{background:#1c2a44}
+.row{display:flex;gap:6px}
+.hide{display:none!important}
+.item{background:#162033;border-radius:10px;padding:10px;margin-bottom:6px;font-size:14px}
+#msg{position:fixed;left:14px;right:14px;bottom:14px;background:#fff;color:#111;padding:12px;border-radius:12px;text-align:center;z-index:20;font-weight:600}
+.stage{perspective:900px;padding:12px 0}
+#card{position:relative;aspect-ratio:1.7;border-radius:18px;overflow:hidden;will-change:transform;cursor:grab;border:1px solid #fff3;box-shadow:0 20px 40px #0008;touch-action:none;
+ background:conic-gradient(from 20deg at 55% 45%,var(--a),var(--b),var(--a),var(--c),var(--a),var(--b),var(--a))}
+#card div{position:absolute}
+#card{transition:--a .9s,--b .9s,--c .9s;user-select:none}
+#card #tex{inset:0;background:repeating-radial-gradient(circle at 55% 45%,#fff1 0 1px,transparent 1px 4px)}
+#card #wedge{inset:0;background:#0005;clip-path:polygon(0 0,45% 0,66% 50%,45% 100%,0 100%);transition:clip-path .9s}
+#card #wave{left:8%;top:10%;width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,#fffc 3px 5px);clip-path:polygon(50% 50%,100% 10%,100% 90%)}
+#card #brand{right:12%;bottom:9%;font:italic 800 17px system-ui;letter-spacing:1px;text-shadow:0 1px 2px #0008}
+#bal,#sub,#who{text-shadow:0 1px 2px #0008}
+#dots{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+#dots b{width:7px;height:7px;border-radius:9px;background:#fff3;transition:.4s}
+#dots b.on{width:22px;background:#fff}
+#card #glare{inset:-20%;background:linear-gradient(110deg,transparent 38%,#fff4 50%,transparent 62%);pointer-events:none}
+#card #stars{inset:0;pointer-events:none}
+#card i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px #fff7;animation:tw 2.4s infinite;opacity:0}
+@keyframes tw{50%{opacity:.9}}
+#bal{left:8%;top:30%;font-size:26px;font-weight:700}
+#sub{left:8%;top:47%;font-size:13px;opacity:.85}
+#who{left:8%;bottom:10%;font-size:13px;font-weight:700;text-transform:uppercase}
+#chip{right:17%;top:36%;width:46px;height:38px;border-radius:9px;background:linear-gradient(135deg,#fff,#aab4c4);color:#456;display:grid;place-items:center}
+#nums{right:3%;top:10%;writing-mode:vertical-rl;font:11px monospace;letter-spacing:2px;opacity:.35}
+#view{display:block;width:auto;margin:0 auto 12px;background:#0008;padding:8px 16px;font-size:13px}
+#card #stickers{inset:0;pointer-events:none}
+.st{position:absolute;transform:translate(-50%,-50%);touch-action:none}
+#full .st{pointer-events:auto}
+.st.sel{outline:2px dashed #fff}
+#mini{zoom:.58;width:360px;margin:14px auto;cursor:pointer}
+#full{position:fixed;inset:0;background:#060a14;z-index:10}
+#fslot{position:absolute;left:50%;top:45%;width:360px}
+#tools{position:absolute;left:8px;right:8px;bottom:12px;display:flex;gap:4px}
+#tools button{font-size:13px;padding:10px 2px}
+#cash{position:fixed;inset:0;background:#060a14cc;z-index:12;display:grid;place-items:center;padding:3vw}
+#cashBox{width:min(94vw,420px);border-radius:18px;background:linear-gradient(120deg,#0d6fd0,#43a8ff);padding:28px 18px;text-align:center}
+#status{font-size:12px;opacity:.75;margin-bottom:8px;text-align:center}
+
+#sky{position:relative;height:250px;overflow:hidden;background:linear-gradient(180deg,#070b16,#151922);border-radius:16px;margin-bottom:8px;text-align:center}
+#field{position:absolute;inset:0;pointer-events:none}
+#field i{position:absolute;top:-4px;width:2px;height:2px;border-radius:50%;background:#fff7;animation:fall linear infinite;animation-play-state:paused}
+.fly #field i{animation-play-state:running}
+@keyframes fall{to{top:100%;opacity:0}}
+#rocket{position:relative;display:inline-block;font-size:52px;margin-top:36px}
+.wait #rocket{opacity:.28;filter:blur(3px)}
+#mult{position:relative;font-size:48px;font-weight:800}
+.boom #mult{color:#ff4d5e}
+#trail{position:absolute;left:0;bottom:26px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#3ddc84);box-shadow:0 0 10px #3ddc84}
+.boom #trail{background:linear-gradient(90deg,transparent,#ff4d5e)}
+#hist{display:flex;gap:5px;min-height:30px;margin-bottom:8px;overflow-x:auto}
+#hist span{background:#162033;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+#crashInfo{display:flex;gap:6px;margin-bottom:8px;font-size:12px}
+#crashInfo .box{flex:1;background:#162033;border-radius:10px;padding:8px;text-align:center}
+#crashInfo b{display:block;font-size:15px;margin-top:2px}
+.auto-row{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.auto-row input{flex:1;margin-bottom:0}
+.auto-row label{font-size:13px;opacity:.8;white-space:nowrap}
+
+#plinkoRisk{display:flex;gap:6px;margin-bottom:8px}
+#plinkoRisk button{flex:1;padding:10px;font-size:13px}
+#plinkoRisk button.on{background:#2a8cff}
+#plinkoWrap{background:#0e121b;border-radius:14px;padding:6px;margin-bottom:8px}
+#board{display:block;width:100%;border-radius:10px}
+#plinkoHist{display:flex;gap:5px;min-height:26px;margin-bottom:8px;overflow-x:auto}
+#plinkoHist span{background:#162033;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700}
+
+.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avatar-wrap{position:relative;width:70px;height:70px;flex-shrink:0}
+.avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #2a8cff;display:block}
+.avatar-placeholder{width:70px;height:70px;border-radius:50%;background:#162033;border:2px solid #2a8cff;display:grid;place-items:center;font-size:26px}
+.avatar-btn{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;background:#2a8cff;border:0;padding:0;font-size:13px;cursor:pointer}
+.nick-row{flex:1;min-width:0}
+.nick-row input{margin-bottom:6px}
+.nick-row button{margin-bottom:0;padding:10px}
+.promo-list .item{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.promo-list small{opacity:.65}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <h2>Онлайн-казино</h2>
+  <div id="status">Подключение к общему серверу…</div>
+  <input id="u" placeholder="@username" autocapitalize="off">
+  <input id="p" type="password" placeholder="Пароль (мин. 6 символов)">
+  <button onclick="login()">Войти</button>
+  <button class="alt" onclick="register()">Зарегистрироваться</button>
+  <div class="item" style="margin-top:10px;font-size:13px;opacity:.8">
+    Общий сервер Firebase. Балансы и промокоды у всех одни.
+    Открывай через http (не file://).
+  </div>
+</section>
+
+<main id="app" class="hide">
+  <div id="onlineBadge" class="item" style="text-align:center;font-size:12px;padding:8px">● Онлайн</div>
+
+  <div class="stage" id="stage">
+    <div id="card">
+      <div id="bal"></div><div id="sub"></div><div id="who"></div>
+      <div id="tex"></div><div id="wedge"></div><div id="wave"></div>
+      <div id="brand">CASINO</div><div id="glare"></div><div id="stars"></div>
+      <div id="stickers"></div>
+      <div id="chip"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#456" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 19h2v2h-2zM19 14h2M14 20h2"/></svg></div>
+      <div id="nums">2200 0013 0111 2013</div>
+    </div>
+  </div>
+  <div id="dots"><b></b><b></b><b></b><b></b></div>
+  <button id="view" onclick="skin()">Изменить вид</button>
+
+  <div class="row">
+    <button class="alt" onclick="tab('games')">Игры</button>
+    <button class="alt" onclick="tab('profile')">Профиль</button>
+    <button class="alt" onclick="tab('promo')">Промокод</button>
+    <button class="alt hide" id="admBtn" onclick="tab('admin')">Админ</button>
+  </div>
+
+  <section id="games">
+    <div class="row">
+      <button id="gCrash" onclick="game('crash')">Краш</button>
+      <button id="gPlinko" class="alt" onclick="game('plinko')">Плинко</button>
+    </div>
+
+    <div id="crash">
+      <div id="sky">
+        <div id="field"></div>
+        <div id="rocket">🚀</div>
+        <div id="mult">1.00x</div>
+        <div id="trail"></div>
+      </div>
+      <div id="hist"></div>
+      <div id="crashInfo">
+        <div class="box">Ставка<br><b id="infoStake">—</b></div>
+        <div class="box">Выплата<br><b id="infoWin">—</b></div>
+        <div class="box">Прибыль<br><b id="infoProfit">—</b></div>
+      </div>
+      <div class="row">
+        <button class="alt" onclick="setBet(1)">1</button>
+        <button class="alt" onclick="setBet(10)">10</button>
+        <button class="alt" onclick="setBet(50)">50</button>
+        <button class="alt" onclick="setBet(100)">100</button>
+      </div>
+      <input id="bet" type="number" min="1" placeholder="Ставка, $">
+      <div class="auto-row">
+        <label>Авто-вывод</label>
+        <input id="autoCash" type="number" min="1.01" step="0.01" placeholder="x2.00">
+      </div>
+      <button id="act" onclick="act()">Поставить</button>
+      <div id="mine" class="item">Ставка не сделана</div>
+    </div>
+
+    <div id="plinko" class="hide">
+      <div id="plinkoRisk">
+        <button class="on" onclick="setRisk('low')">Низкий</button>
+        <button onclick="setRisk('med')">Средний</button>
+        <button onclick="setRisk('high')">Высокий</button>
+      </div>
+      <div id="plinkoWrap"><canvas id="board" width="360" height="420"></canvas></div>
+      <div id="plinkoHist"></div>
+      <div class="row">
+        <button class="alt" onclick="setPbet(1)">1</button>
+        <button class="alt" onclick="setPbet(5)">5</button>
+        <button class="alt" onclick="setPbet(25)">25</button>
+        <button class="alt" onclick="setPbet(50)">50</button>
+      </div>
+      <input id="pbet" type="number" min="1" placeholder="Ставка, $">
+      <button id="dropBtn" onclick="dropBall()">Бросить шарик</button>
+      <div id="pres" class="item">Выберите риск и бросьте</div>
+    </div>
+  </section>
+
+  <section id="profile" class="hide">
+    <div class="profile-head">
+      <div class="avatar-wrap">
+        <img id="avatarImg" class="avatar hide" alt="">
+        <div id="avatarPh" class="avatar-placeholder">👤</div>
+        <button class="avatar-btn" onclick="$('avatarFile').click()">📷</button>
+        <input id="avatarFile" type="file" accept="image/*" class="hide" onchange="setAvatar(this)">
+      </div>
+      <div class="nick-row">
+        <input id="newNick" placeholder="Отображаемый ник" autocapitalize="off">
+        <button onclick="changeNick()">Сменить ник</button>
+      </div>
+    </div>
+    <div id="mini" onclick="openFull()"></div>
+    <div class="row">
+      <button onclick="cash('Ввод')">Ввод</button>
+      <button class="alt" onclick="cash('Вывод')">Вывод</button>
+    </div>
+    <div class="item">Нажмите на карту → стикеры</div>
+  </section>
+
+  <section id="promo" class="hide">
+    <h2>Промокод</h2>
+    <input id="code" placeholder="Введите код" autocapitalize="characters">
+    <button onclick="redeem()">Активировать</button>
+    <div class="item" style="font-size:13px;opacity:.75">Код выдаёт админ. Каждый код — один раз.</div>
+  </section>
+
+  <section id="admin" class="hide">
+    <div id="lock">
+      <h2>Админ-панель</h2>
+      <input id="apass" type="password" placeholder="Пароль админки">
+      <button onclick="unlock()">Открыть</button>
+    </div>
+    <div id="panel" class="hide">
+      <h2>Выдать / забрать баланс</h2>
+      <input id="target" placeholder="@username" autocapitalize="off">
+      <input id="sum" type="number" min="1" placeholder="Сумма $">
+      <div class="row">
+        <button onclick="adminChange(1)">Выдать</button>
+        <button style="background:#d93644" onclick="adminChange(-1)">Забрать</button>
+      </div>
+
+      <h2>Создать промокод</h2>
+      <input id="pval" type="number" min="1" placeholder="Сколько $ даёт">
+      <input id="pcode" placeholder="Свой код (необязательно)" autocapitalize="characters">
+      <button onclick="createPromo()">Создать промокод</button>
+      <input id="gift" class="hide" readonly onclick="this.select()" style="margin-top:4px">
+
+      <h2>Активные промокоды</h2>
+      <div id="promoList" class="promo-list"></div>
+      <div id="users"></div>
+    </div>
+  </section>
+
+  <button class="alt" onclick="logout()">Выйти</button>
+</main>
+
+<div id="full" class="hide">
+  <div id="fslot"></div>
+  <div id="tools">
+    <button onclick="$('file').click()">Стикер</button>
+    <button class="alt" onclick="resize(1.2)">Больше</button>
+    <button class="alt" onclick="resize(.8)">Меньше</button>
+    <button class="alt" onclick="removeSt()">Удалить</button>
+    <button class="alt" onclick="closeFull()">Готово</button>
+  </div>
+  <input id="file" type="file" accept="image/*" class="hide" onchange="addSt(this)">
+</div>
+<div id="cash" class="hide" onclick="this.classList.add('hide')">
+  <div id="cashBox">
+    <h2 id="cashTitle"></h2>
+    <b>Пишите админу</b>
+    <small>Только игровые доллары</small>
+  </div>
+</div>
+<div id="msg" class="hide"></div>
+
+<script>
+/* ================== КОНФИГ ================== */
+const OWNER = '@login';
+const ADMIN_PANEL_PASS = 'балик13';
+const FB_KEY = 'AIzaSyCt4WbHDPHMxf9sGYvIgCSt6u0X329DqzQ';
+const FB_URL = 'https://casino-e3e43-default-rtdb.europe-west1.firebasedatabase.app';
+
+const $ = id => document.getElementById(id);
+const money = n => (Math.round(n*100)/100).toLocaleString('ru-RU') + ' $';
+const num = id => { const n = Math.floor(+$(id).value); return n > 0 ? n : 0; };
+function nick(v){ v = (v||'').trim().toLowerCase().replace(/^@/,''); return /^[a-z0-9_]{3,32}$/.test(v) ? '@'+v : null; }
+
+let me = null, cloud = null, syncing = false, busy = false, drop = false, s = 0;
+let localCache = { users: {} };
+let cloudOk = false; // true если RTDB доступна
+
+function say(t){
+  $('msg').textContent = t;
+  $('msg').classList.remove('hide');
+  clearTimeout(say._t);
+  say._t = setTimeout(() => $('msg').classList.add('hide'), 2800);
+}
+
+function fbError(d){
+  const m = (d && d.error && d.error.message) || '';
+  if(m.includes('EMAIL_EXISTS')) return 'Такой ник уже занят — нажмите «Войти»';
+  if(m.includes('EMAIL_NOT_FOUND') || m.includes('INVALID_PASSWORD') || m.includes('INVALID_LOGIN_CREDENTIALS'))
+    return 'Неверный ник или пароль';
+  if(m.includes('OPERATION_NOT_ALLOWED')) return 'В Firebase не включён Email/Password';
+  if(m.includes('WEAK_PASSWORD')) return 'Пароль слишком простой (мин. 6 символов)';
+  if(m.includes('TOO_MANY_ATTEMPTS')) return 'Слишком много попыток, подождите';
+  if(m.includes('API_KEY')) return 'Проблема с API-ключом Firebase';
+  return m || 'Неизвестная ошибка сервера';
+}
+
+async function fbAuth(name, pass, create){
+  const email = name.slice(1) + '@casino.app';
+  if(pass.length < 6) throw new Error('Пароль минимум 6 символов');
+  const body = JSON.stringify({ email, password: pass, returnSecureToken: true });
+  const call = async action => {
+    const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+FB_KEY, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body
+    });
+    return r.json();
+  };
+  let d = await call(create ? 'signUp' : 'signInWithPassword');
+  if(!d.idToken && create && (d.error?.message||'').includes('EMAIL_EXISTS')){
+    d = await call('signInWithPassword');
+  }
+  if(!d.idToken) throw new Error(fbError(d));
+  return { name, pass, token: d.idToken, uid: d.localId, at: Date.now() };
+}
+
+async function rtdb(path, method='GET', data){
+  if(!cloud) throw new Error('offline');
+  if(Date.now() - cloud.at > 50*60*1000){
+    cloud = await fbAuth(cloud.name, cloud.pass, false);
+  }
+  const url = FB_URL + '/' + path + '.json?auth=' + cloud.token;
+  const opt = { method };
+  if(data !== undefined){
+    opt.headers = {'Content-Type':'application/json'};
+    opt.body = JSON.stringify(data);
+  }
+  const r = await fetch(url, opt);
+  if(r.status === 401) throw new Error('Permission denied — настрой Rules в Firebase');
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  if(r.status === 204) return null;
+  const text = await r.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function ensureUser(u){
+  const cur = await rtdb('users/'+cloud.uid, 'GET');
+  if(!cur){
+    await rtdb('users/'+cloud.uid, 'PUT', {
+      name: u.slice(1),
+      role: u === OWNER ? 'admin' : 'player',
+      bal: 0,
+      avatar: null,
+      stickers: []
+    });
+    return { bal:0, avatar:null, stickers:[] };
+  }
+  await rtdb('users/'+cloud.uid+'/name', 'PUT', u.slice(1));
+  if(u === OWNER) await rtdb('users/'+cloud.uid+'/role', 'PUT', 'admin');
+  return cur;
+}
+
+async function getBal(){
+  if(cloudOk){
+    try{
+      const v = await rtdb('users/'+cloud.uid+'/bal', 'GET');
+      const bal = typeof v === 'number' ? v : 0;
+      localCache.users[me] = localCache.users[me] || {};
+      localCache.users[me].bal = bal;
+      return bal;
+    }catch(e){}
+  }
+  return localCache.users[me]?.bal || 0;
+}
+
+async function setBal(v){
+  v = Math.round(v*100)/100;
+  localCache.users[me] = localCache.users[me] || {};
+  localCache.users[me].bal = v;
+  render();
+  if(cloudOk){
+    try{ await rtdb('users/'+cloud.uid+'/bal', 'PUT', v); }catch(e){}
+  }
+  return v;
+}
+
+async function addBal(delta){
+  const cur = await getBal();
+  return setBal(Math.max(0, cur + delta));
+}
+
+/* ================== АВТОРИЗАЦИЯ ================== */
+async function register(){
+  const u = nick($('u').value), p = $('p').value;
+  if(!u) return say('Ник: 3–32, латиница, цифры, _');
+  if(p.length < 6) return say('Пароль минимум 6 символов');
+  try{
+    $('status').textContent = 'Регистрация на сервере…';
+    cloud = await fbAuth(u, p + '#casino', true);
+    try{
+      const profile = await ensureUser(u);
+      cloudOk = true;
+      localCache.users[u] = {
+        bal: typeof profile.bal === 'number' ? profile.bal : 0,
+        avatar: profile.avatar || null,
+        stickers: Array.isArray(profile.stickers) ? profile.stickers : []
+      };
+      $('status').textContent = 'Готово · онлайн';
+      enter(u);
+      say('Регистрация успешна');
+    }catch(e){
+      cloudOk = false;
+      localCache.users[u] = { bal: 0, stickers: [] };
+      $('status').textContent = 'Auth ок, база: ' + e.message;
+      enter(u);
+      say('Аккаунт создан. Настрой Rules в Firebase для общего баланса.');
+    }
+  }catch(e){
+    $('status').textContent = 'Ошибка регистрации';
+    say(String(e.message || e));
+  }
+}
+
+async function login(){
+  const u = nick($('u').value), p = $('p').value;
+  if(!u) return say('Введите ник');
+  if(p.length < 6) return say('Пароль минимум 6 символов');
+  try{
+    $('status').textContent = 'Вход…';
+    cloud = await fbAuth(u, p + '#casino', false);
+    try{
+      const profile = await ensureUser(u);
+      cloudOk = true;
+      localCache.users[u] = {
+        bal: typeof profile.bal === 'number' ? profile.bal : 0,
+        avatar: profile.avatar || null,
+        stickers: Array.isArray(profile.stickers) ? profile.stickers : []
+      };
+      $('status').textContent = 'Готово · онлайн';
+    }catch(e){
+      cloudOk = false;
+      localCache.users[u] = localCache.users[u] || { bal: 0, stickers: [] };
+      $('status').textContent = 'Вход ок, база закрыта Rules';
+      say('Вход выполнен. Для общего сервера опубликуй Rules.');
+    }
+    enter(u);
+  }catch(e){
+    if(String(e.message).includes('Неверный')){
+      try{
+        cloud = await fbAuth(u, p + '#casino', true);
+        try{
+          const profile = await ensureUser(u);
+          cloudOk = true;
+          localCache.users[u] = {
+            bal: typeof profile.bal === 'number' ? profile.bal : 0,
+            avatar: profile.avatar || null,
+            stickers: Array.isArray(profile.stickers) ? profile.stickers : []
+          };
+        }catch(e2){
+          cloudOk = false;
+          localCache.users[u] = { bal: 0, stickers: [] };
+        }
+        enter(u);
+        return say('Аккаунт создан');
+      }catch(e3){
+        $('status').textContent = 'Ошибка входа';
+        return say(String(e3.message || e3));
+      }
+    }
+    $('status').textContent = 'Ошибка входа';
+    say(String(e.message || e));
+  }
+}
+
+function enter(u){
+  me = u;
+  $('auth').classList.add('hide');
+  $('app').classList.remove('hide');
+  $('admBtn').classList.toggle('hide', u !== OWNER);
+  $('onlineBadge').textContent = (cloudOk ? '● Онлайн · ' : '○ Локально · ') + u;
+  tab('games');
+  render();
+  renderAvatar();
+  if(cloudOk) pullLoop();
+}
+
+function logout(){
+  if(busy || drop) return say('Дождитесь конца игры');
+  me = null; cloud = null; cloudOk = false;
+  $('app').classList.add('hide');
+  $('auth').classList.remove('hide');
+  $('lock').classList.remove('hide');
+  $('panel').classList.add('hide');
+  $('status').textContent = 'Подключение к общему серверу…';
+}
+
+/* ================== СИНХРОНИЗАЦИЯ ================== */
+async function pull(){
+  if(!cloud || !me || !cloudOk || syncing) return;
+  syncing = true;
+  try{
+    await getBal();
+    const av = await rtdb('users/'+cloud.uid+'/avatar', 'GET');
+    if(typeof av === 'string') localCache.users[me].avatar = av;
+    const st = await rtdb('users/'+cloud.uid+'/stickers', 'GET');
+    if(Array.isArray(st)) localCache.users[me].stickers = st;
+
+    if(me !== OWNER){
+      const box = await rtdb('inbox/'+me.slice(1), 'GET') || {};
+      for(const [id, g] of Object.entries(box)){
+        await rtdb('inbox/'+me.slice(1)+'/'+id, 'DELETE');
+        const sum = Number(g.sum)||0;
+        if(sum){
+          await addBal(sum);
+          say((sum>0?'Вам выдали ':'У вас забрали ') + money(Math.abs(sum)));
+        }
+      }
+    }
+    render();
+    renderAvatar();
+  }catch(e){}
+  syncing = false;
+}
+function pullLoop(){ pull(); setTimeout(pullLoop, 4000); }
+
+/* ================== ПРОМОКОДЫ ================== */
+async function createPromo(){
+  if(!cloud || me !== OWNER) return;
+  if(!cloudOk) return say('База недоступна — настрой Rules');
+  const val = num('pval');
+  if(!val) return say('Укажите сумму');
+  let code = ($('pcode').value||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!code) code = 'P' + val + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  if(!/^[A-Z0-9\-_]{3,24}$/.test(code)) return say('Код: 3–24 символа (A-Z 0-9 - _)');
+  try{
+    const exists = await rtdb('promos/'+code, 'GET');
+    if(exists) return say('Такой код уже есть');
+    await rtdb('promos/'+code, 'PUT', { val, used:false, by:me, created:Date.now() });
+    $('gift').value = code;
+    $('gift').classList.remove('hide');
+    $('gift').select();
+    if(navigator.clipboard) navigator.clipboard.writeText(code).catch(()=>{});
+    say('Промокод создан: ' + code);
+    $('pcode').value = '';
+    loadPromos();
+  }catch(e){ say('Ошибка: ' + e.message); }
+}
+
+async function loadPromos(){
+  if(!cloud || me !== OWNER || !cloudOk) return;
+  try{
+    const all = await rtdb('promos', 'GET') || {};
+    const list = Object.entries(all)
+      .filter(([,p]) => p && !p.used)
+      .sort((a,b)=>(b[1].created||0)-(a[1].created||0))
+      .slice(0,20);
+    $('promoList').innerHTML = list.length
+      ? list.map(([c,p]) => `<div class="item"><span><b>${c}</b><br><small>${money(p.val)}</small></span>
+          <button class="alt" style="width:auto;padding:8px 10px" onclick="copyPromo('${c}')">Копир.</button></div>`).join('')
+      : '<div class="item">Нет активных промокодов</div>';
+  }catch(e){ $('promoList').innerHTML = '<div class="item">Не удалось загрузить</div>'; }
+}
+
+function copyPromo(c){
+  $('gift').value = c; $('gift').classList.remove('hide'); $('gift').select();
+  if(navigator.clipboard) navigator.clipboard.writeText(c).then(()=>say('Скопировано')).catch(()=>say('Скопируйте вручную'));
+  else say('Скопируйте из поля');
+}
+
+async function redeem(){
+  if(!cloud || !me) return say('Нет соединения');
+  if(!cloudOk) return say('База недоступна — настрой Rules');
+  const raw = ($('code').value||'').trim().toUpperCase();
+  if(!raw) return say('Введите код');
+  try{
+    const p = await rtdb('promos/'+raw, 'GET');
+    if(!p) return say('Код не найден');
+    if(p.used) return say('Код уже использован');
+    await rtdb('promos/'+raw+'/used', 'PUT', true);
+    await rtdb('promos/'+raw+'/usedBy', 'PUT', cloud.uid);
+    await rtdb('promos/'+raw+'/usedAt', 'PUT', Date.now());
+    const val = Number(p.val)||0;
+    await addBal(val);
+    $('code').value = '';
+    say('Получено ' + money(val));
+    if(me === OWNER) loadPromos();
+  }catch(e){ say('Ошибка активации: ' + e.message); }
+}
+
+/* ================== АДМИН ================== */
+async function adminChange(dir){
+  if(!cloud || me !== OWNER) return;
+  if(!cloudOk) return say('База недоступна');
+  const u = nick($('target').value);
+  const n = num('sum');
+  if(!u) return say('Введите @username');
+  if(!n) return say('Введите сумму');
+  try{
+    const users = await rtdb('users', 'GET') || {};
+    let uid = null;
+    for(const [id, p] of Object.entries(users)){
+      if(p && p.name === u.slice(1)){ uid = id; break; }
+    }
+    if(!uid) return say('Игрок ещё не заходил на сервер');
+    const cur = Number(await rtdb('users/'+uid+'/bal','GET'))||0;
+    const next = Math.max(0, cur + dir * n);
+    await rtdb('users/'+uid+'/bal', 'PUT', next);
+    await rtdb('inbox/'+u.slice(1), 'POST', { sum: dir*n, from: me, ts: Date.now() });
+    say('Готово: ' + u + ' → ' + money(next));
+  }catch(e){ say('Ошибка: '+e.message); }
+}
+
+function unlock(){
+  if(me !== OWNER || $('apass').value !== ADMIN_PANEL_PASS) return say('Неверный пароль');
+  $('apass').value = '';
+  $('lock').classList.add('hide');
+  $('panel').classList.remove('hide');
+  loadPromos();
+}
+
+/* ================== АВАТАР / НИК ================== */
+function renderAvatar(){
+  if(!me) return;
+  const av = localCache.users[me]?.avatar;
+  const img = $('avatarImg'), ph = $('avatarPh');
+  if(av){ img.src = av; img.classList.remove('hide'); ph.classList.add('hide'); }
+  else { img.classList.add('hide'); ph.classList.remove('hide'); }
+}
+
+async function setAvatar(input){
+  const f = input.files[0]; input.value = '';
+  if(!f || !me) return;
+  if(f.size > 900000) return say('Макс. ~0.9 МБ');
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = async () => {
+    const cv = document.createElement('canvas'); cv.width=cv.height=200;
+    const ctx = cv.getContext('2d');
+    const m = Math.min(img.width, img.height);
+    ctx.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,200,200);
+    const data = cv.toDataURL('image/jpeg',0.75);
+    URL.revokeObjectURL(url);
+    localCache.users[me].avatar = data;
+    renderAvatar();
+    if(cloudOk){
+      try{ await rtdb('users/'+cloud.uid+'/avatar','PUT', data); say('Фото обновлено'); }
+      catch(e){ say('Фото локально, на сервер не сохранилось'); }
+    } else say('Фото сохранено локально');
+  };
+  img.src = url;
+}
+
+async function changeNick(){
+  if(!me) return;
+  if(busy||drop) return say('Дождитесь конца игры');
+  if(me === OWNER) return say('Ник владельца нельзя менять');
+  const newU = nick($('newNick').value);
+  if(!newU) return say('Некорректный ник');
+  if(newU === me) return say('Это уже ваш ник');
+  try{
+    if(cloudOk) await rtdb('users/'+cloud.uid+'/name','PUT', newU.slice(1));
+    me = newU;
+    if(cloud) cloud.name = newU;
+    $('newNick').value = '';
+    $('onlineBadge').textContent = (cloudOk?'● Онлайн · ':'○ Локально · ') + me;
+    render();
+    say('Отображаемый ник: ' + newU);
+  }catch(e){ say('Не удалось сменить ник'); }
+}
+
+/* ================== КАРТА ================== */
+let sel = -1, drag = false;
+function place(to){
+  const c = $('card');
+  $(to==='full'?'fslot':to==='mini'?'mini':'stage').appendChild(c);
+  c.style.width = to ? '360px' : '';
+}
+function tab(t){
+  ['games','profile','promo','admin'].forEach(x => $(x).classList.toggle('hide', x!==t));
+  const pr = t==='profile';
+  ['stage','dots','view'].forEach(x => $(x).classList.toggle('hide', pr));
+  place(pr ? 'mini' : '');
+  if(t==='profile') renderAvatar();
+  if(t==='admin' && me===OWNER && !$('panel').classList.contains('hide')) loadPromos();
+}
+function openFull(){
+  place('full'); $('full').classList.remove('hide');
+  const k = Math.min(innerWidth*.94/360, (innerHeight-90)*.9/212);
+  $('fslot').style.transform = `translate(-50%,-50%) scale(${k})`;
+}
+function closeFull(){ sel=-1; $('full').classList.add('hide'); place('mini'); stickers(); }
+function stickersList(){
+  localCache.users[me] = localCache.users[me] || {};
+  return localCache.users[me].stickers || (localCache.users[me].stickers=[]);
+}
+function stickers(){
+  const box = $('stickers'); box.innerHTML = '';
+  stickersList().forEach((o,i)=>{
+    const im = document.createElement('img');
+    im.src=o.src; im.className='st'+(i===sel?' sel':'');
+    im.style.cssText=`left:${o.x}%;top:${o.y}%;width:${o.w}%`;
+    im.onpointerdown = e => {
+      e.preventDefault(); drag=true; $('card').style.transform='none'; sel=i; im.setPointerCapture(e.pointerId);
+      [...box.children].forEach(c=>c.classList.toggle('sel',c===im));
+      im.onpointermove = ev => {
+        const r=$('card').getBoundingClientRect();
+        o.x=Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100));
+        o.y=Math.max(0,Math.min(100,(ev.clientY-r.top)/r.height*100));
+        im.style.left=o.x+'%'; im.style.top=o.y+'%';
+      };
+      im.onpointerup = im.onpointercancel = ()=>{ drag=false; im.onpointermove=null; saveStickers(); };
+    };
+    box.appendChild(im);
+  });
+}
+async function saveStickers(){
+  if(cloudOk){ try{ await rtdb('users/'+cloud.uid+'/stickers','PUT', stickersList()); }catch(e){} }
+}
+function addSt(input){
+  const f=input.files[0]; input.value='';
+  if(!f) return;
+  if(stickersList().length>=8) return say('Макс. 8 стикеров');
+  const url=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{
+    const k=Math.min(1,200/Math.max(img.width,img.height));
+    const cv=document.createElement('canvas');
+    cv.width=img.width*k; cv.height=img.height*k;
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    stickersList().push({src:cv.toDataURL('image/png'),x:50,y:50,w:25});
+    sel=stickersList().length-1; URL.revokeObjectURL(url); saveStickers(); stickers();
+  };
+  img.src=url;
+}
+function resize(k){ const o=stickersList()[sel]; if(!o) return say('Выберите стикер'); o.w=Math.max(8,Math.min(80,o.w*k)); saveStickers(); stickers(); }
+function removeSt(){ if(!stickersList()[sel]) return say('Выберите стикер'); stickersList().splice(sel,1); sel=-1; saveStickers(); stickers(); }
+
+function render(){
+  if(!me) return;
+  const b = localCache.users[me]?.bal ?? 0;
+  $('bal').textContent = '💎 ' + b.toLocaleString('ru-RU') + ' USD';
+  $('sub').textContent = (Math.round(b*100)/100).toFixed(2).replace('.',',') + ' $';
+  $('who').textContent = me;
+  stickers();
+}
+
+const skins=[['#1687ee','#43a8ff','#0d6fd0'],['#16171a','#3a3c42','#050506'],['#e3141e','#ff4a4f','#b5080f'],['#24c93a','#55e368','#179c29']];
+let spin=0,flip=0,px=0,py=0,held=false,cx=0,cy=0;
+function paint(){
+  const c=skins[s++%skins.length];
+  ['--a','--b','--c'].forEach((k,i)=>$('card').style.setProperty(k,c[i]));
+  const n=(s-1)%skins.length;
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===n));
+  $('wedge').style.clipPath=`polygon(0 0,${[45,58,30,70][n]}% 0,${[66,75,38,50][n]}% 50%,${[45,58,30,70][n]}% 100%,0 100%)`;
+}
+function skin(){ if(flip) return; flip=performance.now(); setTimeout(paint,350); }
+paint();
+for(let i=0;i<12;i++){ const d=document.createElement('i'); d.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*94}%;animation-delay:${Math.random()*2.4}s`; $('stars').appendChild(d); }
+$('card').onpointerdown=$('card').onpointermove=e=>{
+  const r=$('card').getBoundingClientRect();
+  px=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5));
+  py=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5)); held=true;
+};
+$('card').onpointerleave=$('card').onpointerup=$('card').onpointercancel=()=>held=false;
+(function frame(t){
+  const tx=held?px*40:Math.sin(t/900)*16, ty=held?-py*26:Math.cos(t/1300)*7;
+  cx+=(tx-cx)*.08; cy+=(ty-cy)*.08;
+  const k=flip?Math.max(0,Math.min(1,(t-flip)/1400)):0;
+  spin=360*(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);
+  if(k===1){flip=0;spin=0;}
+  $('card').style.transform=drag?'none':`translateY(${Math.sin(t/700)*3}px) rotateY(${cx+spin}deg) rotateX(${cy}deg) scale(${1-Math.sin(Math.PI*k)*.1})`;
+  $('glare').style.transform=`translateX(${flip?(k*2-1)*80:-cx*3}%)`;
+  requestAnimationFrame(frame);
+})(0);
+
+/* ================== КРАШ ================== */
+let phase='wait', start=performance.now(), end=1, m=1, stake=0, hist=[];
+const setBet=v=>$('bet').value=v;
+function updateCrashInfo(){
+  if(stake){
+    const pot=Math.floor(stake*m*100)/100;
+    $('infoStake').textContent=money(stake);
+    $('infoWin').textContent=money(pot);
+    $('infoProfit').textContent=(pot-stake>=0?'+':'')+money(pot-stake);
+    $('infoProfit').style.color=pot>=stake?'#3ddc84':'#ff4d5e';
+  } else {
+    $('infoStake').textContent='—'; $('infoWin').textContent='—'; $('infoProfit').textContent='—';
+  }
+}
+async function act(){
+  if(!me) return;
+  if(phase==='wait' && !stake){
+    const v=num('bet');
+    if(!v) return say('Введите ставку');
+    const bal=await getBal();
+    if(v>bal) return say('Недостаточно средств');
+    await setBal(bal-v);
+    stake=v; busy=true;
+    $('mine').textContent=me+': ставка '+money(v);
+    updateCrashInfo();
+  } else if(phase==='fly' && stake){
+    const now=Math.exp(.11*(performance.now()-start)/1000);
+    if(now>=end) return;
+    const k=Math.floor(now*100)/100, win=Math.floor(stake*k*100)/100;
+    await addBal(win);
+    $('mine').textContent=me+': x'+k.toFixed(2)+' → +'+money(win);
+    stake=0; busy=false; updateCrashInfo();
+  }
+}
+for(let i=0;i<35;i++){
+  const d=document.createElement('i');
+  d.style.cssText=`left:${Math.random()*100}%;animation-duration:${1.2+Math.random()*2.5}s;animation-delay:-${Math.random()*3}s`;
+  $('field').appendChild(d);
+}
+(function round(t){
+  const sec=(t-start)/1000;
+  if(phase==='wait'){
+    const left=Math.ceil(5-sec);
+    $('mult').textContent=left>0?left:'🚀';
+    if(left<=0){
+      phase='fly'; start=t;
+      const r=Math.random();
+      end=r<.5?1+Math.random()*1.5:r<.8?2.5+Math.random()*4:r<.95?6.5+Math.random()*15:20+Math.random()*80;
+      end=Math.floor(end*100)/100;
+    }
+  } else if(phase==='fly'){
+    m=Math.exp(.11*sec);
+    if(m>=end){
+      phase='boom'; start=t; m=end;
+      if(stake){ $('mine').textContent=me+': ставка сгорела 💥'; stake=0; busy=false; }
+      hist=[end,...hist].slice(0,10);
+      $('hist').innerHTML=hist.map(x=>{
+        const col=x<1.5?'#ff4d5e':x<3?'#f5a518':x<10?'#3ddc84':'#a78bfa';
+        return `<span style="color:${col}">${x.toFixed(2)}x</span>`;
+      }).join('');
+      updateCrashInfo();
+    } else {
+      const auto=parseFloat($('autoCash').value);
+      if(stake && auto>1 && m>=auto){
+        const k=Math.floor(m*100)/100, win=Math.floor(stake*k*100)/100;
+        addBal(win).then(()=>{
+          $('mine').textContent=me+': авто x'+k.toFixed(2)+' → +'+money(win);
+          stake=0; busy=false; updateCrashInfo();
+        });
+      }
+    }
+    $('mult').textContent=m.toFixed(2)+'x';
+    updateCrashInfo();
+  } else if(sec>2.6){ phase='wait'; start=t; m=1; }
+
+  $('sky').className=phase;
+  $('rocket').textContent=phase==='boom'?'💥':'🚀';
+  $('rocket').style.transform=phase==='fly'
+    ?`translate(${Math.sin(t/280)*9}px,${Math.cos(t/200)*6}px) rotate(-40deg) scale(${1+Math.min(m,8)*0.012})`
+    :'rotate(-40deg)';
+  $('trail').style.width=phase==='wait'?'0':Math.min(85,(m-1)*18+6)+'%';
+  const b=$('act'), cash=phase==='fly'&&stake;
+  b.textContent=cash?'Забрать '+money(Math.floor(stake*m*100)/100):stake?'Ставка принята':phase==='wait'?'Поставить':'Ждите раунд';
+  b.disabled=!cash&&(phase!=='wait'||stake>0);
+  b.style.background=cash?'#f5c518':'';
+  b.style.color=cash?'#111':'';
+  requestAnimationFrame(round);
+})(performance.now());
+
+/* ================== ПЛИНКО ================== */
+function cash(t){ $('cashTitle').textContent=t; $('cash').classList.remove('hide'); }
+function game(g){
+  $('crash').classList.toggle('hide',g!=='crash');
+  $('plinko').classList.toggle('hide',g!=='plinko');
+  $('gCrash').classList.toggle('alt',g!=='crash');
+  $('gPlinko').classList.toggle('alt',g!=='plinko');
+  if(g==='plinko') drawBoard();
+}
+const ROWS=12;
+const RISKS={
+  low:[5.6,2.1,1.1,1,.5,.3,.5,1,1.1,2.1,5.6],
+  med:[13,3,1.3,.7,.4,.2,.4,.7,1.3,3,13],
+  high:[29,4,1.5,.3,.2,0,.2,.3,1.5,4,29]
+};
+let risk='low', plinkoHist=[];
+const setPbet=v=>$('pbet').value=v;
+function setRisk(r){
+  risk=r;
+  [...$('plinkoRisk').children].forEach(b=>{
+    const t=b.textContent.toLowerCase();
+    b.classList.toggle('on', (r==='low'&&t.includes('низ'))||(r==='med'&&t.includes('сред'))||(r==='high'&&t.includes('выс')));
+  });
+  drawBoard();
+}
+function drawBoard(ball,hit){
+  const cv=$('board'), g=cv.getContext('2d'), W=360, H=420;
+  g.clearRect(0,0,W,H); g.fillStyle='#0e121b'; g.fillRect(0,0,W,H);
+  const mults=RISKS[risk], slots=mults.length, slotW=W/(slots+1), startY=28, rowH=28;
+  for(let r=0;r<ROWS;r++){
+    const count=r+3, y=startY+r*rowH;
+    for(let i=0;i<count;i++){
+      const x=W/2+(i-(count-1)/2)*slotW*.85;
+      g.beginPath(); g.arc(x,y,3.2,0,7); g.fillStyle='#c8d0e0'; g.fill();
+    }
+  }
+  const slotY=startY+ROWS*rowH+8;
+  mults.forEach((k,i)=>{
+    const x=W/2+(i-(slots-1)/2)*slotW*.85, w=slotW*.72;
+    let col=k>=10?'#a78bfa':k>=3?'#ff4d5e':k>=1?'#f5a518':'#3ddc84';
+    if(k===0) col='#555';
+    g.fillStyle=i===hit?'#fff':col;
+    g.beginPath(); g.roundRect(x-w/2,slotY,w,36,6); g.fill();
+    g.fillStyle=i===hit?'#111':'#0e121b'; g.font='bold 11px system-ui'; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(k===0?'0':'x'+k,x,slotY+18);
+  });
+  if(ball){ g.beginPath(); g.arc(ball[0],ball[1],7,0,7); g.fillStyle='#2a8cff'; g.fill(); }
+}
+async function dropBall(){
+  if(drop||!me) return;
+  const v=num('pbet');
+  if(!v) return say('Введите ставку');
+  const bal=await getBal();
+  if(v>bal) return say('Недостаточно средств');
+  await setBal(bal-v);
+  drop=true; $('dropBtn').disabled=true; $('pres').textContent='Шарик падает…';
+
+  const mults=RISKS[risk], slots=mults.length, W=360, slotW=W/(slots+1), startY=28, rowH=28;
+  const path=[[W/2,8]]; let x=W/2, rights=0;
+  for(let r=0;r<ROWS;r++){
+    const right=Math.random()<.5; if(right) rights++;
+    x+=right?slotW*.425:-slotW*.425;
+    path.push([x,startY+r*rowH]);
+  }
+  const finalSlot=Math.max(0,Math.min(slots-1,rights));
+  const finalX=W/2+(finalSlot-(slots-1)/2)*slotW*.85;
+  path.push([finalX,startY+ROWS*rowH+20]);
+
+  const t0=performance.now(), dur=1800+ROWS*80;
+  (function step(t){
+    const p=Math.min(1,(t-t0)/dur), ease=1-Math.pow(1-p,2.2);
+    const idx=ease*(path.length-1), i=Math.floor(idx), f=idx-i;
+    if(i<path.length-1){
+      const [x1,y1]=path[i],[x2,y2]=path[i+1];
+      drawBoard([x1+(x2-x1)*f, y1+(y2-y1)*f - Math.sin(f*Math.PI)*6]);
+      return requestAnimationFrame(step);
+    }
+    const k=mults[finalSlot], win=Math.floor(v*k*100)/100;
+    addBal(win).then(()=>{
+      drop=false; $('dropBtn').disabled=false; drawBoard(null,finalSlot);
+      const profit=win-v;
+      $('pres').innerHTML=k===0
+        ?'<span style="color:#ff4d5e">×0 — ставка сгорела</span>'
+        :`x${k} → ${money(win)} <span style="color:${profit>=0?'#3ddc84':'#ff4d5e'}">(${profit>=0?'+':''}${money(profit)})</span>`;
+      plinkoHist=[{k},...plinkoHist].slice(0,8);
+      $('plinkoHist').innerHTML=plinkoHist.map(h=>{
+        const col=h.k>=10?'#a78bfa':h.k>=3?'#ff4d5e':h.k>=1?'#f5a518':'#888';
+        return `<span style="color:${col}">x${h.k}</span>`;
+      }).join('');
+    });
+  })(t0);
+}
+drawBoard();
+
+$('status').textContent = 'Готово. Войдите или зарегистрируйтесь.';
+</script>
+</body>
+</html>
